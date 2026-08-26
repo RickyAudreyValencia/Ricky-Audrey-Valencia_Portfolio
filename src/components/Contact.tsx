@@ -22,10 +22,12 @@ export function Contact() {
     const message = String(formData.get('message') ?? '').trim();
     const body = [`Name: ${name}`, `Email: ${email}`, '', message].join('\n');
 
-    setSubmitMessage('Draft pesan sudah dibuat. Silakan kirim dari aplikasi email Anda.');
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
-      'Portfolio Contact',
-    )}&body=${encodeURIComponent(body)}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      profile.email,
+    )}&su=${encodeURIComponent('Portfolio Contact')}&body=${encodeURIComponent(body)}`;
+
+    setSubmitMessage('Draft pesan dibuka di Gmail. Silakan periksa lalu kirim pesannya.');
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
   }
 
   return (
