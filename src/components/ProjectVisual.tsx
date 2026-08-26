@@ -12,9 +12,7 @@ export function ProjectVisual({ image, type, name }: ProjectVisualProps) {
           <img
             src={image}
             alt={`${name} screenshot`}
-            className={`h-full w-full object-top transition duration-700 hover:scale-[1.03] ${
-              type === 'mobile' ? 'object-contain' : 'object-cover'
-            }`}
+            className="h-full w-full object-contain object-top transition duration-700 hover:scale-[1.03]"
             loading="lazy"
           />
         </div>

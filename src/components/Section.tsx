@@ -12,7 +12,7 @@ type SectionProps = {
 
 export function Section({ id, eyebrow, title, description, children, className = '' }: SectionProps) {
   return (
-    <section id={id} className={`px-5 py-20 sm:px-6 lg:px-8 ${className}`}>
+    <section id={id} className={`scroll-mt-24 px-5 py-20 sm:px-6 lg:px-8 ${className}`}>
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 24 }}

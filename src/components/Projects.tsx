@@ -41,7 +41,7 @@ export function Projects() {
             viewport={{ once: true, amount: 0.22 }}
             whileHover={{ y: -8 }}
             transition={{ duration: 0.45, delay: index * 0.04, layout: { duration: 0.35 } }}
-            className="overflow-hidden rounded-xl border border-white/10 bg-slate-900/58 shadow-[0_22px_70px_rgba(2,6,23,0.22)] backdrop-blur transition hover:border-white/20 light:border-slate-200 light:bg-white"
+            className="overflow-hidden rounded-xl border border-white/10 bg-slate-900/[0.58] shadow-[0_22px_70px_rgba(2,6,23,0.22)] backdrop-blur transition hover:border-white/20 light:border-slate-200 light:bg-white"
           >
             <ProjectVisual image={'image' in project ? project.image : undefined} type={project.type} name={project.name} />
             <div className="p-6">

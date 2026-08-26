@@ -20,7 +20,7 @@ export function TechStack() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.45, delay: index * 0.07 }}
             whileHover={{ y: -6 }}
-            className="rounded-xl border border-white/10 bg-slate-900/52 p-5 transition hover:border-white/18 light:border-slate-200 light:bg-white"
+            className="rounded-xl border border-white/10 bg-slate-900/[0.52] p-5 transition hover:border-white/18 light:border-slate-200 light:bg-white"
           >
             <div className="mb-5 flex items-center gap-3">
               <span className="grid h-10 w-10 place-items-center rounded-lg bg-sky-400 text-slate-950">

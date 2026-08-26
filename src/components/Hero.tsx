@@ -48,20 +48,12 @@ export function Hero() {
 
   return (
     <section className="px-4 pb-16 pt-24 sm:px-6 sm:pt-28 lg:px-8">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:min-h-[680px] lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:min-h-[680px] lg:grid-cols-[1.08fr_0.92fr] lg:items-start lg:gap-12">
         <motion.div
           initial="hidden"
           animate="show"
           transition={{ staggerChildren: 0.09, delayChildren: 1.18 }}
         >
-          <motion.div
-            variants={fadeUp}
-            transition={{ duration: 0.62, ease: 'easeOut' }}
-            className="mb-7 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-slate-300 light:border-slate-200 light:bg-white light:text-slate-600"
-          >
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            Open to internship opportunities
-          </motion.div>
           <motion.p
             variants={fadeUp}
             transition={{ duration: 0.62, ease: 'easeOut' }}
@@ -82,13 +74,6 @@ export function Hero() {
             className="mt-6 max-w-2xl text-lg leading-8 text-slate-300 light:text-slate-600"
           >
             {profile.intro}
-          </motion.p>
-          <motion.p
-            variants={fadeUp}
-            transition={{ duration: 0.62, ease: 'easeOut' }}
-            className="mt-4 max-w-2xl text-base leading-8 text-slate-400 light:text-slate-500"
-          >
-            {profile.headline}
           </motion.p>
           <motion.div variants={fadeUp} className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
@@ -146,7 +131,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 28, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.75, ease: 'easeOut', delay: 1.35 }}
-          className="relative mx-auto w-full max-w-[420px] sm:max-w-[520px] lg:mr-0"
+          className="relative mx-auto w-full max-w-[350px] sm:max-w-[400px] lg:mr-0"
         >
           <motion.div
             animate={{ y: [0, -10, 0] }}
@@ -184,7 +169,7 @@ export function Hero() {
               <motion.div
                 key={stat.label}
                 whileHover={{ y: -2 }}
-                className="bg-slate-950/86 p-4 text-center light:bg-white"
+                className="bg-slate-950/[0.86] p-4 text-center light:bg-white"
               >
                 <div className="text-sm font-semibold text-white light:text-slate-950">{stat.value}</div>
                 <div className="mt-1 text-[11px] text-slate-400 light:text-slate-500">{stat.label}</div>

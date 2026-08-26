@@ -25,7 +25,7 @@ export function Experience() {
               whileHover={{ x: 4 }}
               className="relative rounded-xl border border-white/10 bg-white/[0.035] p-6 backdrop-blur light:border-slate-200 light:bg-white md:ml-14"
             >
-              <span className="absolute -left-[3.4rem] top-7 hidden h-4 w-4 rounded-full border-4 border-slate-950 bg-sky-400 shadow-glow light:border-zinc-50 md:block" />
+              <span className="absolute -left-[2.75rem] top-7 hidden h-4 w-4 rounded-full border-4 border-slate-950 bg-sky-400 shadow-glow light:border-zinc-50 md:block" />
               <div className="flex flex-col justify-between gap-3 md:flex-row">
                 <div>
                   <h3 className="text-lg font-semibold text-white light:text-slate-950">{item.role}</h3>

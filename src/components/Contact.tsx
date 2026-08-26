@@ -1,5 +1,6 @@
 import { Github, Linkedin, Mail, Send } from 'lucide-react';
 import type { FormEvent } from 'react';
+import { useState } from 'react';
 import { profile } from '../models/portfolioModel';
 import { Section } from './Section';
 
@@ -10,6 +11,8 @@ const contacts = [
 ];
 
 export function Contact() {
+  const [submitMessage, setSubmitMessage] = useState('');
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -19,6 +22,7 @@ export function Contact() {
     const message = String(formData.get('message') ?? '').trim();
     const body = [`Name: ${name}`, `Email: ${email}`, '', message].join('\n');
 
+    setSubmitMessage('Draft pesan sudah dibuat. Silakan kirim dari aplikasi email Anda.');
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
       'Portfolio Contact',
     )}&body=${encodeURIComponent(body)}`;
@@ -34,7 +38,7 @@ export function Contact() {
       <div className="grid gap-6 lg:grid-cols-[1.08fr_0.92fr]">
         <form
           onSubmit={handleSubmit}
-          className="rounded-xl border border-white/10 bg-slate-900/58 p-6 shadow-soft light:border-slate-200 light:bg-white"
+          className="rounded-xl border border-white/10 bg-slate-900/[0.58] p-6 shadow-soft light:border-slate-200 light:bg-white"
         >
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="block">
@@ -42,6 +46,8 @@ export function Contact() {
               <input
                 type="text"
                 name="name"
+                required
+                minLength={2}
                 className="mt-2 w-full rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-sky-300 light:border-slate-200 light:bg-slate-50 light:text-slate-950"
                 placeholder="Your name"
               />
@@ -51,6 +57,7 @@ export function Contact() {
               <input
                 type="email"
                 name="email"
+                required
                 className="mt-2 w-full rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-sky-300 light:border-slate-200 light:bg-slate-50 light:text-slate-950"
                 placeholder="you@example.com"
               />
@@ -60,6 +67,8 @@ export function Contact() {
             <span className="text-sm font-semibold text-slate-200 light:text-slate-800">Message</span>
             <textarea
               name="message"
+              required
+              minLength={10}
               rows={7}
               className="mt-2 w-full resize-none rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-sky-300 light:border-slate-200 light:bg-slate-50 light:text-slate-950"
               placeholder="Tell me about the opportunity or project."
@@ -71,6 +80,9 @@ export function Contact() {
           >
             Send Message <Send size={17} />
           </button>
+          <p role="status" aria-live="polite" className="mt-3 text-sm text-slate-400 light:text-slate-600">
+            {submitMessage}
+          </p>
         </form>
         <div className="grid gap-4">
           {contacts.map((contact) => (
